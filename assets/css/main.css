@@ -2643,7 +2643,7 @@ input, select, textarea {
 					z-index: 2;
 				}
 
-			.tiles article > a {
+			.tiles article > div {
 				display: -moz-flex;
 				display: -webkit-flex;
 				display: -ms-flex;
