@@ -89,7 +89,7 @@
 
 			});
 
-	$("article").on("click", (event) => {
+	$(".avatar").on("click", (event) => {
 		const button = event.currentTarget;
 		const img = button.querySelector("img");
 		const url = img.src;

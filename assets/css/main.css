@@ -7,14 +7,18 @@
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-.carrd {
-	width: 5rem;
-	height: 5rem;
+.avatar {
+	cursor: pointer;
 }
 
 .blur-bg {
 	background-color: rgba(39, 92, 39, 0.5);
 	backdrop-filter: blur(10px);
+}
+
+.carrd {
+	width: 5rem;
+	height: 5rem;
 }
 
 dialog {
@@ -31,6 +35,37 @@ dialog img {
 	height: 100%;
 }
 
+.follow {
+	position: fixed;
+	bottom: 1rem;
+	right: 1rem;
+	z-index: 100;
+	padding: 1rem;
+	border-radius: 20px;
+	corner-shape: bevel;
+}
+
+.follow:hover {
+	box-shadow: 
+    /* Top-left bright bevel highlight */
+    inset 1px 1px 2px rgba(255, 255, 255, 0.6),
+    /* Bottom-right dark bevel edge */
+    inset -2px -2px 4px rgba(0, 0, 0, 0.2),
+    /* Soft outer drop shadow */
+    0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.follow > a {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+}
+
+.follow > a > h2 {
+	margin: 0;
+}
+
+
 html, body, div, span, applet, object,
 iframe, h1, h2, h3, h4, h5, h6, p, blockquote,
 pre, a, abbr, acronym, address, big, cite,
@@ -38,7 +73,7 @@ code, del, dfn, em, img, ins, kbd, q, s, samp,
 small, strike, strong, sub, sup, tt, var, b,
 u, i, center, dl, dt, dd, ol, ul, li, fieldset,
 form, label, legend, table, caption, tbody,
-tfoot, thead, tr, th, td, article, aside,
+tfoot, thead, tr, th, td, .avatar, aside,
 canvas, details, embed, figure, figcaption,
 footer, header, hgroup, menu, nav, output, ruby,
 section, summary, time, mark, audio, video {
@@ -49,7 +84,7 @@ section, summary, time, mark, audio, video {
 	font: inherit;
 	vertical-align: baseline;}
 
-article, aside, details, figcaption, figure,
+.avatar, aside, details, figcaption, figure,
 footer, header, hgroup, menu, nav, section {
 	display: block;}
 
@@ -1809,9 +1844,9 @@ input, select, textarea {
 
 		}
 
-/* Section/Article */
+/* Section/.avatar */
 
-	section.special, article.special {
+	section.special, .avatar.special {
 		text-align: center;
 	}
 
@@ -2605,7 +2640,7 @@ input, select, textarea {
 		margin: -2.5em 0 0 -2.5em;
 	}
 
-		.tiles article {
+		.tiles .avatar {
 			-moz-transition: -moz-transform 0.5s ease, opacity 0.5s ease;
 			-webkit-transition: -webkit-transform 0.5s ease, opacity 0.5s ease;
 			-ms-transition: -ms-transform 0.5s ease, opacity 0.5s ease;
@@ -2615,7 +2650,7 @@ input, select, textarea {
 			margin: 2.5em 0 0 2.5em;
 		}
 
-			.tiles article > .image {
+			.tiles .avatar > .image {
 				-moz-transition: -moz-transform 0.5s ease;
 				-webkit-transition: -webkit-transform 0.5s ease;
 				-ms-transition: -ms-transform 0.5s ease;
@@ -2627,12 +2662,12 @@ input, select, textarea {
 				overflow: hidden;
 			}
 
-				.tiles article > .image img {
+				.tiles .avatar > .image img {
 					display: block;
 					width: 100%;
 				}
 
-				.tiles article > .image:before {
+				.tiles .avatar > .image:before {
 					pointer-events: none;
 					-moz-transition: background-color 0.5s ease, opacity 0.5s ease;
 					-webkit-transition: background-color 0.5s ease, opacity 0.5s ease;
@@ -2650,7 +2685,7 @@ input, select, textarea {
 					opacity: 0.8;
 				}
 
-				.tiles article > .image:after {
+				.tiles .avatar > .image:after {
 					pointer-events: none;
 					-moz-transition: opacity 0.5s ease;
 					-webkit-transition: opacity 0.5s ease;
@@ -2671,7 +2706,7 @@ input, select, textarea {
 					z-index: 2;
 				}
 
-			.tiles article > div {
+			.tiles .avatar > div {
 				display: -moz-flex;
 				display: -webkit-flex;
 				display: -ms-flex;
@@ -2706,19 +2741,19 @@ input, select, textarea {
 				z-index: 3;
 			}
 
-				.tiles article > a > :last-child {
+				.tiles .avatar > a > :last-child {
 					margin: 0;
 				}
 
-				.tiles article > a:hover {
+				.tiles .avatar > a:hover {
 					color: #ffffff !important;
 				}
 
-				.tiles article > a h2 {
+				.tiles .avatar > a h2 {
 					margin: 0;
 				}
 
-				.tiles article > a .content {
+				.tiles .avatar > a .content {
 					-moz-transition: max-height 0.5s ease, opacity 0.5s ease;
 					-webkit-transition: max-height 0.5s ease, opacity 0.5s ease;
 					-ms-transition: max-height 0.5s ease, opacity 0.5s ease;
@@ -2730,51 +2765,51 @@ input, select, textarea {
 					opacity: 0;
 				}
 
-					.tiles article > a .content > :last-child {
+					.tiles .avatar > a .content > :last-child {
 						margin-bottom: 0;
 					}
 
-			.tiles article.style1 > .image:before {
+			.tiles .avatar.style1 > .image:before {
 				background-color: #f2849e;
 			}
 
-			.tiles article.style2 > .image:before {
+			.tiles .avatar.style2 > .image:before {
 				background-color: #7ecaf6;
 			}
 
-			.tiles article.style3 > .image:before {
+			.tiles .avatar.style3 > .image:before {
 				background-color: #7bd0c1;
 			}
 
-			.tiles article.style4 > .image:before {
+			.tiles .avatar.style4 > .image:before {
 				background-color: #c75b9b;
 			}
 
-			.tiles article.style5 > .image:before {
+			.tiles .avatar.style5 > .image:before {
 				background-color: #ae85ca;
 			}
 
-			.tiles article.style6 > .image:before {
+			.tiles .avatar.style6 > .image:before {
 				background-color: #8499e7;
 			}
 
-			body:not(.is-touch) .tiles article:hover > .image {
+			body:not(.is-touch) .tiles .avatar:hover > .image {
 				-moz-transform: scale(1.1);
 				-webkit-transform: scale(1.1);
 				-ms-transform: scale(1.1);
 				transform: scale(1.1);
 			}
 
-				body:not(.is-touch) .tiles article:hover > .image:before {
+				body:not(.is-touch) .tiles .avatar:hover > .image:before {
 					background-color: #333333;
 					opacity: 0.35;
 				}
 
-				body:not(.is-touch) .tiles article:hover > .image:after {
+				body:not(.is-touch) .tiles .avatar:hover > .image:after {
 					opacity: 0;
 				}
 
-			body:not(.is-touch) .tiles article:hover .content {
+			body:not(.is-touch) .tiles .avatar:hover .content {
 				max-height: 15em;
 				opacity: 1;
 			}
@@ -2783,7 +2818,7 @@ input, select, textarea {
 			margin-top: 2em;
 		}
 
-		body.is-preload .tiles article {
+		body.is-preload .tiles .avatar {
 			-moz-transform: scale(0.9);
 			-webkit-transform: scale(0.9);
 			-ms-transform: scale(0.9);
@@ -2791,7 +2826,7 @@ input, select, textarea {
 			opacity: 0;
 		}
 
-		body.is-touch .tiles article .content {
+		body.is-touch .tiles .avatar .content {
 			max-height: 15em;
 			opacity: 1;
 		}
@@ -2802,7 +2837,7 @@ input, select, textarea {
 				margin: -1.25em 0 0 -1.25em;
 			}
 
-				.tiles article {
+				.tiles .avatar {
 					width: calc(33.33333% - 1.25em);
 					margin: 1.25em 0 0 1.25em;
 				}
@@ -2815,7 +2850,7 @@ input, select, textarea {
 				margin: -2.5em 0 0 -2.5em;
 			}
 
-				.tiles article {
+				.tiles .avatar {
 					width: calc(50% - 2.5em);
 					margin: 2.5em 0 0 2.5em;
 				}
@@ -2828,12 +2863,12 @@ input, select, textarea {
 				margin: -1.25em 0 0 -1.25em;
 			}
 
-				.tiles article {
+				.tiles .avatar {
 					width: calc(50% - 1.25em);
 					margin: 1.25em 0 0 1.25em;
 				}
 
-					.tiles article:hover > .image {
+					.tiles .avatar:hover > .image {
 						-moz-transform: scale(1.0);
 						-webkit-transform: scale(1.0);
 						-ms-transform: scale(1.0);
@@ -2848,7 +2883,7 @@ input, select, textarea {
 				margin: 0;
 			}
 
-				.tiles article {
+				.tiles .avatar {
 					width: 100%;
 					margin: 1.25em 0 0 0;
 				}
@@ -2999,26 +3034,7 @@ input, select, textarea {
 
 		}
 
-/* Follow */
-	.follow {
-		position: fixed;
-		bottom: 1rem;
-		right: 1rem;
-		z-index: 100;
-		padding: 1rem;
-		border-radius: 20px;
-		corner-shape: bevel;
-	}
 
-	.follow > a {
-		display: flex;
-		gap: 1rem;
-		align-items: center;
-	}
-
-	.follow > a > h2 {
-		margin: 0;
-	}
 
 
 /* Wrapper */
