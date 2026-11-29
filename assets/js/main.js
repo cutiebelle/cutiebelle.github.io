@@ -98,5 +98,23 @@
 		dialogImg.src = url;
 		dialog.showModal();
 	});
+
+	const rotators = [...document.querySelectorAll(".avatar img")]
+		.map(img => {
+			const variationSources = Object.entries(img.dataset)
+				.filter(([key]) => key.startsWith("variation"))
+				.sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+				.map(([, value]) => value);
+			const sources = [img.getAttribute("src"), ...variationSources];
+			return { img, sources, index: 0 };
+		})
+		.filter(r => r.sources.length > 1); // skip images with 0 or 1 variations
+
+	setInterval(() => {
+		for (const r of rotators) {
+			r.index = (r.index + 1) % r.sources.length;
+			r.img.src = r.sources[r.index];
+		}
+	}, 3000);
 })(jQuery);
 
