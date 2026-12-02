@@ -99,6 +99,11 @@
 		dialog.showModal();
 	});
 
+	$(".dialog-close").on("click", () => {
+		const dialog = document.getElementById("popup");
+		dialog.close();
+	});
+
 	const rotators = [...document.querySelectorAll(".avatar img")]
 		.map(img => {
 			const variationSources = Object.entries(img.dataset)
