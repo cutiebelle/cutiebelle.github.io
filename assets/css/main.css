@@ -11,9 +11,47 @@
 	cursor: pointer;
 }
 
+.art-container {
+	column-count: 3;
+	column-gap: 1rem;
+}
+
+.art-container .art-item {
+	width: 100%;
+	margin-bottom: 1rem;
+	display: inline-block;	
+}
+
+.art-container .art-item img {
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+.art-container .art-item:hover {
+	transform: scale(1.05);
+	transition: transform 0.3s ease;
+}
+
+.art-container .art-author {
+	background-color: rgba(39, 92, 39, 0.5);
+}
+
+.art-container .art-author h2 {
+	text-align: center;
+}
+
 .blur-bg {
 	background-color: rgba(39, 92, 39, 0.5);
 	backdrop-filter: blur(10px);
+}
+
+.button.primary {
+	background-color: rgba(39, 92, 39, 0.5) !important;
+}
+
+.button.primary:hover {
+	background-color: rgba(39, 92, 39, 0.7) !important;
 }
 
 .carrd {
@@ -86,6 +124,17 @@ dialog img {
 
 .follow > a > h2 {
 	margin: 0;
+}
+
+.links {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.links .button {
+	flex-grow: 1;
 }
 
 
