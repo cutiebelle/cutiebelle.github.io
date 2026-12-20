@@ -3,6 +3,8 @@ const CYCLE_INTERVAL_MS = 5000;
 
 // Supply matching WebP files in thumbs/ and full/. The first variant uses the
 // base filename (9k.webp). Later variants add a suffix (9k_blue.webp).
+// In profiles/, use the same filename for a 720x540 WebP sprite with the
+// two background views side by side, each 360x540. Keep the side view facing inward.
 // Omit variants for single images. Add any new color keys to swatchColors.
 const avatars = [
   {
@@ -30,6 +32,7 @@ const avatars = [
   {
     name: 'Chudzilla',
     file: 'chudzilla',
+    wide: true,
     description: 'Mint green monster with blue fins',
   },
   {
@@ -72,6 +75,7 @@ const avatars = [
   {
     name: 'Minecraft',
     file: 'minecraft',
+    wide: true,
     description: 'Blocky character in green and black',
   },
   {
@@ -82,6 +86,7 @@ const avatars = [
   {
     name: 'Penguin',
     file: 'penguin',
+    wide: true,
     description: 'Black and white penguin costume',
   },
   {
@@ -290,7 +295,12 @@ function selectVariant(item, index) {
 function updateCard(item) {
   const image = item.card.querySelector('img');
   const variant = item.variants[item.variantIndex];
-  image.src = (isFanart ? 'art/' : 'thumbs/') + fileName(item);
+  const filename = fileName(item);
+  image.src = (isFanart ? 'art/' : 'thumbs/') + filename;
+  // Both decorative layers use the same sprite and follow the selected variant.
+  for (const profile of item.card.querySelectorAll('.profile')) {
+    profile.src = 'profiles/' + filename;
+  }
   image.alt = item.description + (variant ? ', ' + variant + ' variant' : '');
   updateSwatches(item, item.card.querySelector('.swatches'));
 }
@@ -307,8 +317,20 @@ function renderCard(item, index) {
       <div class="swatches"></div>
     </div>`;
 
+  const button = card.querySelector('.picture');
+  if (!isFanart) {
+    if (item.wide) button.classList.add('wide');
+    button.insertAdjacentHTML(
+      'beforeend',
+      `<img class="profile profile-left" alt="">
+       <img class="profile profile-right" alt="">`,
+    );
+  }
+
   // Load the first two desktop rows immediately.
-  if (index >= 8) card.querySelector('img').loading = 'lazy';
+  if (index >= 8) {
+    for (const image of button.querySelectorAll('img')) image.loading = 'lazy';
+  }
 
   const heading = card.querySelector('h2');
   if (isFanart) {
@@ -323,7 +345,6 @@ function renderCard(item, index) {
     heading.textContent = item.name;
   }
 
-  const button = card.querySelector('.picture');
   button.setAttribute('aria-label', 'Expand ' + item.name + ' — ' + item.description);
   button.onclick = () => openPreview(item);
   renderSwatches(item, card.querySelector('.swatches'));
