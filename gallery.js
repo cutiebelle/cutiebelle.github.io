@@ -26,6 +26,7 @@ const avatars = [
   {
     name: 'Christmas Bikini',
     file: 'christmas_bikini',
+    sideOnLeft: true,
     description: 'Santa hat, fur-trimmed bikini and red stockings',
     variants: ['red', 'alt'],
   },
@@ -65,6 +66,7 @@ const avatars = [
   {
     name: 'Knitmas',
     file: 'knitmas',
+    sideOnLeft: true,
     description: 'Reindeer antlers, knit sweater and white stockings',
   },
   {
@@ -188,6 +190,8 @@ const gallery = document.querySelector('#gallery');
 const dialog = document.querySelector('dialog');
 const previewImage = dialog.querySelector('.preview img');
 const previewOptions = dialog.querySelector('#options');
+const viewSwitch = document.querySelector('.views');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const cycleSwitch = document.querySelector('.cycle');
 const searchInput = document.querySelector('.search input');
 const layoutButtons = document.querySelectorAll('.layouts button');
@@ -297,7 +301,7 @@ function updateCard(item) {
   const variant = item.variants[item.variantIndex];
   const filename = fileName(item);
   image.src = (isFanart ? 'art/' : 'thumbs/') + filename;
-  // Both decorative layers use the same sprite and follow the selected variant.
+  // Both profile views use the same sprite and follow the selected variant.
   for (const profile of item.card.querySelectorAll('.profile')) {
     profile.src = 'profiles/' + filename;
   }
@@ -310,7 +314,7 @@ function renderCard(item, index) {
   card.innerHTML = `
     <button class="picture">
       <img alt="">
-      <span>${icon('expand')}</span>
+      <span class="expand">${icon('expand')}</span>
     </button>
     <div class="caption">
       <h2></h2>
@@ -318,14 +322,7 @@ function renderCard(item, index) {
     </div>`;
 
   const button = card.querySelector('.picture');
-  if (!isFanart) {
-    if (item.wide) button.classList.add('wide');
-    button.insertAdjacentHTML(
-      'beforeend',
-      `<img class="profile profile-left" alt="">
-       <img class="profile profile-right" alt="">`,
-    );
-  }
+  if (!isFanart) setupPoses(item, button);
 
   // Load the first two desktop rows immediately.
   if (index >= 8) {
@@ -391,30 +388,122 @@ function setupPreview() {
   };
 }
 
-// Automatic variant cycling
-function cycleVariants() {
-  if (document.hidden || dialog.open || cycleSwitch.getAttribute('aria-checked') !== 'true')
-    return;
+// Avatar rotation. The order in the DOM is always front, side, back.
+// The outer elements carry the motion so the inner sprite crops never change.
+function setupPoses(item, button) {
+  const front = button.querySelector('img');
+  const frontPose = document.createElement('span');
+  frontPose.className = 'pose';
+  frontPose.append(front);
+  button.prepend(frontPose);
 
+  // Two source sheets face the opposite way. Reverse the orbit for those cards.
+  const reversed = item.sideOnLeft;
+  const side = reversed ? 'left' : 'right';
+  const back = reversed ? 'right' : 'left';
+  if (item.wide) button.classList.add('wide');
+  for (const edge of [side, back]) {
+    const pose = document.createElement('span');
+    pose.className = 'pose';
+    pose.innerHTML = `<img class="profile profile-${edge}" alt="">`;
+    button.append(pose);
+  }
+
+  item.poses = button.querySelectorAll('.pose');
+  item.positions = ['center', side, back];
+  item.viewIndex = 0;
+  item.poses.forEach((pose, index) => {
+    pose.dataset.position = item.positions[index];
+  });
+}
+
+// Separate the two nearest poses as they pass, then let the incoming pose
+// settle in front. The third pose travels behind both at reduced scale.
+function rotateView(item) {
+  item.viewIndex = (item.viewIndex + 1) % 3;
+  item.poses.forEach((pose, index) => {
+    const from = pose.dataset.position;
+    const to = item.positions[(index - item.viewIndex + 3) % 3];
+    const start = getComputedStyle(pose);
+    const firstFrame = { transform: start.transform, opacity: start.opacity };
+    pose.dataset.position = to;
+    if (reducedMotion.matches) return;
+
+    const entering = to === 'center';
+    const crossing = !entering && from !== 'center';
+    const direction = (entering ? from : to) === 'left' ? -1 : 1;
+    const middle = crossing
+      ? { transform: 'scale(0.54)', opacity: 0.24 }
+      : {
+          transform: `perspective(800px) translateX(${direction * 26}%) rotateY(${direction * -24}deg) scale(0.86)`,
+          opacity: 0.82,
+        };
+
+    // Change the stacking order while the poses are apart. The empty final
+    // frame picks up the destination transform and opacity from the stylesheet.
+    if (from === 'center') {
+      firstFrame.zIndex = 3;
+      middle.zIndex = 1;
+    }
+    pose.animate([firstFrame, middle, {}], {
+      duration: 820,
+      easing: 'cubic-bezier(0.42, 0, 0.2, 1)',
+    });
+  });
+}
+
+function canCycle(item, control) {
+  return (
+    control.getAttribute('aria-checked') === 'true' &&
+    !document.hidden &&
+    !dialog.open &&
+    !item.card.hidden &&
+    !item.card.matches(':hover, :focus-within')
+  );
+}
+
+function cycleViews() {
+  for (const [index, item] of entries.entries()) {
+    if (!item.visible || !canCycle(item, viewSwitch)) continue;
+    // Offset neighboring cards, leaving time to finish before colors change.
+    setTimeout(() => {
+      if (item.visible && canCycle(item, viewSwitch)) rotateView(item);
+    }, (index % 6) * 160);
+  }
+}
+
+function cycleVariants() {
   for (const item of entries) {
-    // Keep the current image steady during pointer or keyboard interaction.
-    if (!item.variants.length || item.card.hidden || item.card.matches(':hover,:focus-within'))
-      continue;
-    selectVariant(item, (item.variantIndex + 1) % item.variants.length);
+    if (item.variants.length && canCycle(item, cycleSwitch)) {
+      selectVariant(item, (item.variantIndex + 1) % item.variants.length);
+    }
   }
 }
 
 function setupCycling() {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  function setCycling(enabled) {
-    cycleSwitch.setAttribute('aria-checked', enabled);
+  const observer = new IntersectionObserver((changes) => {
+    for (const change of changes) {
+      const item = entries.find((entry) => entry.card === change.target);
+      item.visible = change.isIntersecting;
+    }
+  });
+  entries.forEach((item) => observer.observe(item.card));
+
+  // Reduced motion starts both effects off. Each can be enabled independently.
+  for (const control of [cycleSwitch, viewSwitch]) {
+    const reset = () => control.setAttribute('aria-checked', !reducedMotion.matches);
+    reset();
+    reducedMotion.addEventListener('change', reset);
+    control.onclick = () => {
+      control.setAttribute('aria-checked', control.getAttribute('aria-checked') !== 'true');
+    };
   }
 
-  // Follow the system preference by default and allow a manual override.
-  setCycling(!reducedMotion.matches);
-  reducedMotion.onchange = () => setCycling(!reducedMotion.matches);
-  cycleSwitch.onclick = () => setCycling(cycleSwitch.getAttribute('aria-checked') !== 'true');
   setInterval(cycleVariants, CYCLE_INTERVAL_MS);
+  setTimeout(() => {
+    cycleViews();
+    setInterval(cycleViews, CYCLE_INTERVAL_MS);
+  }, CYCLE_INTERVAL_MS / 2);
 }
 
 setupToolbar();
