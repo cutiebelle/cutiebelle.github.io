@@ -103,7 +103,7 @@ const avatars = [
   },
 ];
 
-// Fanart uses one file in art/ for both sizes. Keep filename capitalization
+// Fan Art uses one file in art/ for both sizes. Keep filename capitalization
 // intact and link the artist's name to the original post or profile.
 const artworks = [
   {
@@ -185,7 +185,7 @@ const iconPaths = {
 };
 
 // Shared page state. Both HTML files load this script with defer.
-const isFanart = document.body.dataset.gallery === 'art';
+const isFanArt = document.body.dataset.gallery === 'art';
 const gallery = document.querySelector('#gallery');
 const dialog = document.querySelector('dialog');
 const previewImage = dialog.querySelector('.preview img');
@@ -197,7 +197,7 @@ const searchInput = document.querySelector('.search input');
 const layoutButtons = document.querySelectorAll('.layouts button');
 
 // Each card and its expanded preview share one selection.
-const entries = (isFanart ? artworks : avatars).map((entry) => ({
+const entries = (isFanArt ? artworks : avatars).map((entry) => ({
   variants: [],
   ...entry,
   variantIndex: 0,
@@ -233,10 +233,10 @@ function setupToolbar() {
   document.querySelectorAll('[data-icon]').forEach((element) => {
     element.insertAdjacentHTML('afterbegin', icon(element.dataset.icon));
   });
-  const currentPage = isFanart ? 'art.html' : 'index.html';
+  const currentPage = isFanArt ? 'art.html' : 'index.html';
   document.querySelector(`nav a[href="${currentPage}"]`).setAttribute('aria-current', 'page');
 
-  const searchLabel = isFanart ? 'Search artists' : 'Search avatars';
+  const searchLabel = isFanArt ? 'Search artists' : 'Search avatars';
   searchInput.placeholder = searchLabel + '...';
   searchInput.setAttribute('aria-label', searchLabel);
   searchInput.oninput = filterGallery;
@@ -300,7 +300,7 @@ function updateCard(item) {
   const image = item.card.querySelector('img');
   const variant = item.variants[item.variantIndex];
   const filename = fileName(item);
-  image.src = (isFanart ? 'art/' : 'thumbs/') + filename;
+  image.src = (isFanArt ? 'art/' : 'thumbs/') + filename;
   // Both profile views use the same sprite and follow the selected variant.
   for (const profile of item.card.querySelectorAll('.profile')) {
     profile.src = 'profiles/' + filename;
@@ -322,7 +322,7 @@ function renderCard(item, index) {
     </div>`;
 
   const button = card.querySelector('.picture');
-  if (!isFanart) setupPoses(item, button);
+  if (!isFanArt) setupPoses(item, button);
 
   // Load the first two desktop rows immediately.
   if (index >= 8) {
@@ -330,7 +330,7 @@ function renderCard(item, index) {
   }
 
   const heading = card.querySelector('h2');
-  if (isFanart) {
+  if (isFanArt) {
     const link = document.createElement('a');
     link.href = item.url;
     link.target = '_blank';
@@ -351,10 +351,10 @@ function renderCard(item, index) {
 
 // Expanded preview
 function updatePreview() {
-  previewImage.src = (isFanart ? 'art/' : 'full/') + fileName(activeItem);
+  previewImage.src = (isFanArt ? 'art/' : 'full/') + fileName(activeItem);
   previewImage.alt =
     activeItem.card.querySelector('img').alt +
-    (isFanart ? '' : ' — front, back and side views');
+    (isFanArt ? '' : ' — front, back and side views');
   dialog.querySelector('.source').href = previewImage.src;
   updateSwatches(activeItem, previewOptions);
 }
@@ -509,5 +509,5 @@ function setupCycling() {
 setupToolbar();
 entries.forEach(renderCard);
 setupPreview();
-if (isFanart) cycleSwitch.remove();
+if (isFanArt) cycleSwitch.remove();
 else setupCycling();
