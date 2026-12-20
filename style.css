@@ -267,6 +267,7 @@ article {
 .picture {
   display: block;
   position: relative;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 1/1.09;
   overflow: hidden;
@@ -282,6 +283,45 @@ article {
   object-fit: cover;
   object-position: top;
 }
+
+/* Leave room for the profiles on avatars with a wider silhouette. */
+.picture.wide > img:first-child {
+  transform: scale(0.92);
+  transform-origin: center bottom;
+}
+
+/* Each layer shows one half of the same sprite behind the front thumbnail.
+   The button clips both layers as they slide past its edges. */
+.picture .profile {
+  position: absolute;
+  z-index: -1;
+  top: 24%;
+  width: 61%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.picture .profile-left {
+  left: -14%;
+  object-position: left center;
+  --exit: -100%;
+}
+.picture .profile-right {
+  right: -14%;
+  object-position: right center;
+  --exit: 100%;
+}
+
+.picture:is(:focus-visible, :active) .profile {
+  transform: translateX(var(--exit));
+}
+@media (hover: hover) {
+  .picture:hover .profile {
+    transform: translateX(var(--exit));
+  }
+}
+
 .picture span,
 .close,
 .controls button {
@@ -418,11 +458,14 @@ dialog::backdrop {
 
 /* Only animate when the visitor allows motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .picture img,
+  .picture .profile {
+    transition: transform 0.42s cubic-bezier(0.25, 0.75, 0.25, 1);
+  }
+  [data-gallery='art'] .picture img,
   .cycle span:before {
     transition: transform 0.28s;
   }
-  .picture:hover img {
+  [data-gallery='art'] .picture:hover img {
     transform: scale(1.045);
   }
 }
