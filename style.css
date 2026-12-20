@@ -111,10 +111,7 @@ header .wrap {
   margin-left: -6px;
 }
 nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: 7px;
+  gap: 5px;
 }
 nav a,
 .social {
@@ -532,7 +529,8 @@ dialog::backdrop {
     justify-content: center;
   }
   nav a {
-    padding: 8px 19px;
+    padding: 8px clamp(7px, 2vw, 16px);
+    gap: 5px;
   }
   .social {
     font-size: 14px;
@@ -619,4 +617,22 @@ dialog::backdrop {
   #gallery.compact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+@media (min-width: 960px) {
+  nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 840px) {
+  nav a { padding-inline: 10px; }
+}
+@media (max-width: 720px) {
+  .brand { font-size: 22px; }
+  nav a, .social { font-size: 14px; }
+}
+@media (max-width: 355px) {
+  nav a { padding-inline: 6px; }
 }

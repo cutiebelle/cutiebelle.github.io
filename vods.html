@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch VODs | CutieBelle</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="icons.js" defer></script>
+  <link rel="stylesheet" href="vods.css">
+  <script src="vod-data.js" defer></script>
+  <script src="vods.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#videos">Skip to videos</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="logo.png" alt="">CutieBelle</a>
+      <nav aria-label="Main">
+        <a href="index.html" data-icon="person">Avatars</a>
+        <a href="art.html" data-icon="palette">Fan Art</a>
+        <a href="vods.html" aria-current="page" data-icon="video">VODs</a>
+      </nav>
+      <a class="social" href="https://cutiebelle.carrd.co/" target="_blank" rel="noopener">Socials <span data-icon="external"></span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Twitch <span>VODs</span></h1>
+    <div class="toolbar">
+      <label class="search" data-icon="search">
+        <input type="search" placeholder="Search VODs..." aria-label="Search VODs">
+      </label>
+      <select aria-label="Sort videos">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="long">Longest first</option>
+        <option value="short">Shortest first</option>
+      </select>
+      <a class="channel" href="https://www.twitch.tv/cutiebelle/videos?filter=all&amp;sort=time" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path fill-rule="evenodd" d="M5 1 1 5v15h5v4l4-4h4l8-8V1zm1 2h14v8l-4 4h-4l-4 4v-4H6zm5 3h2v5h-2zm5 0h2v5h-2z"/>
+        </svg>
+        Twitch channel <span data-icon="external"></span>
+      </a>
+    </div>
+    <noscript>Enable JavaScript to play videos here, or visit the Twitch channel above.</noscript>
+    <p role="status"></p>
+    <section class="video-grid" id="videos" aria-label="Stream recordings" tabindex="-1"></section>
+    <template id="video-card">
+      <button class="video" aria-haspopup="dialog">
+        <span class="sr">Play </span>
+        <span class="poster">
+          <img alt="" width="320" height="180">
+          <span class="play" data-icon="play"></span>
+          <span class="duration"></span>
+        </span>
+        <span class="info">
+          <time data-icon="calendar"></time>
+          <span class="title"></span>
+        </span>
+      </button>
+    </template>
+  </main>
+  <dialog aria-labelledby="video-title">
+    <div class="player-bar">
+      <a target="_blank" rel="noopener" class="watch">Watch on Twitch <span data-icon="external"></span></a>
+      <button data-icon="close" aria-label="Close player" autofocus></button>
+    </div>
+    <div id="player"></div>
+    <div class="player-details">
+      <button data-icon="prev" aria-label="Previous video"></button>
+      <div aria-live="polite">
+        <h2 id="video-title"></h2>
+        <p id="video-meta"></p>
+      </div>
+      <button data-icon="next" aria-label="Next video"></button>
+    </div>
+  </dialog>
+</body>
+</html>
