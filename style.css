@@ -86,7 +86,7 @@ nav,
 a,
 .toolbar,
 .search,
-.cycle,
+.toolbar [role='switch'],
 .layouts,
 .caption,
 .swatches,
@@ -205,17 +205,18 @@ input::placeholder {
   color: var(--muted);
   font-weight: 600;
 }
-.cycle {
+.toolbar [role='switch'] {
   gap: 12px;
   min-height: 44px;
 }
-.cycle span {
+.toolbar [role='switch'] span {
   border-radius: 24px;
   background: #728379;
+  flex: none;
   width: 43px;
   padding: 3px;
 }
-.cycle span:before {
+.toolbar [role='switch'] span:before {
   display: block;
   content: '';
   background: #10261b;
@@ -223,10 +224,10 @@ input::placeholder {
   height: 18px;
   border-radius: 50%;
 }
-.cycle[aria-checked='true'] span {
+.toolbar [role='switch'][aria-checked='true'] span {
   background: #86bc6a;
 }
-.cycle[aria-checked='true'] span:before {
+.toolbar [role='switch'][aria-checked='true'] span:before {
   transform: translateX(19px);
 }
 .layouts {
@@ -284,45 +285,63 @@ article {
   object-position: top;
 }
 
-/* Leave room for the profiles on avatars with a wider silhouette. */
-.picture.wide > img:first-child {
-  transform: scale(0.92);
-  transform-origin: center bottom;
-}
-
-/* Each layer shows one half of the same sprite behind the front thumbnail.
-   The button clips both layers as they slide past its edges. */
-.picture .profile {
+/* Anchor the poses at the bottom to keep cropped edges out of view. */
+.picture .pose {
   position: absolute;
-  z-index: -1;
-  top: 24%;
-  width: 61%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-  opacity: 0.5;
+  inset: 0;
+  transform-origin: center bottom;
   pointer-events: none;
 }
-.picture .profile-left {
-  left: -14%;
-  object-position: left center;
-  --exit: -100%;
+.pose[data-position='center'] {
+  z-index: 2;
+  transform: scale(1);
 }
-.picture .profile-right {
-  right: -14%;
-  object-position: right center;
-  --exit: 100%;
+.pose[data-position='left'] {
+  --offset: -33%;
+  --exit: -55%;
+}
+.pose[data-position='right'] {
+  --offset: 33%;
+  --exit: 55%;
+}
+.pose:not([data-position='center']) {
+  opacity: 0.5;
+  transform: translate(var(--offset), -4%) scale(0.7);
+}
+.picture .pose img {
+  height: auto;
+}
+.picture.wide .pose img {
+  transform-origin: center top;
+  transform: translateY(6%) scale(0.92);
 }
 
-.picture:is(:focus-visible, :active) .profile {
-  transform: translateX(var(--exit));
+/* Each secondary view displays one half of the shared profile sprite. */
+.picture .profile {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  width: 94%;
+  aspect-ratio: 2 / 3;
+}
+.picture .profile-left {
+  object-position: left center;
+}
+.picture .profile-right {
+  object-position: right center;
+}
+
+/* Translate independently of the orbit so hover can interrupt a swap. */
+.picture:is(:focus-visible, :active) .pose {
+  translate: var(--exit, 0) 0;
 }
 @media (hover: hover) {
-  .picture:hover .profile {
-    transform: translateX(var(--exit));
+  .picture:hover .pose {
+    translate: var(--exit, 0) 0;
   }
 }
 
-.picture span,
+.picture .expand,
 .close,
 .controls button {
   display: grid;
@@ -332,16 +351,19 @@ article {
   width: 36px;
   height: 36px;
 }
-.picture span,
+.picture .expand,
 .close {
   position: absolute;
   right: 13px;
   top: 13px;
 }
-.picture span svg {
+.picture .expand {
+  z-index: 4;
+}
+.picture .expand svg {
   width: 19px;
 }
-.picture:hover span {
+.picture:hover .expand {
   background: var(--selected);
   color: var(--ink);
 }
@@ -458,11 +480,11 @@ dialog::backdrop {
 
 /* Only animate when the visitor allows motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .picture .profile {
-    transition: transform 0.42s cubic-bezier(0.25, 0.75, 0.25, 1);
+  .picture .pose {
+    transition: translate 0.42s cubic-bezier(0.25, 0.75, 0.25, 1);
   }
   [data-gallery='art'] .picture img,
-  .cycle span:before {
+  .toolbar [role='switch'] span:before {
     transition: transform 0.28s;
   }
   [data-gallery='art'] .picture:hover img {
@@ -543,10 +565,11 @@ dialog::backdrop {
     justify-content: space-between;
     font-size: 14px;
   }
-  .search {
-    width: 100%;
+  .toolbar [role='switch'] {
+    order: 1;
+    gap: 7px;
   }
-  [data-gallery='art'] .search {
+  .search {
     width: calc(100% - 106px);
   }
   #gallery {
@@ -569,7 +592,7 @@ dialog::backdrop {
   .picture {
     border-radius: 15px 15px 0 0;
   }
-  .picture span {
+  .picture .expand {
     width: 28px;
     height: 28px;
     top: 7px;
@@ -592,7 +615,7 @@ dialog::backdrop {
   .compact h2 {
     font-size: 15px;
   }
-  .compact .picture span {
+  .compact .picture .expand {
     display: none;
   }
   .controls {
@@ -603,6 +626,9 @@ dialog::backdrop {
   }
 }
 @media (max-width: 355px) {
+  .toolbar {
+    font-size: 13px;
+  }
   #gallery {
     grid-template-columns: 1fr;
   }
