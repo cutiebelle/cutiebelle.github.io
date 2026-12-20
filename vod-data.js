@@ -1,6 +1,13 @@
 // Metadata from CutieBelle's public All Videos listing, newest first.
 const twitchVideos = [
   {
+    "id": "2950788908",
+    "title": "CURSED PIZZA 🐛 IM SO SCARED 🐛 PACK RIPPING 🐛 !socials !discord !gallery",
+    "date": "2026-12-06T05:57:29.000Z",
+    "duration": "3:10:52",
+    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/10daf15083fb03cd2ca9_cutiebelle_322629267162_1796536649//thumb/thumb0-320x180.jpg"
+  },
+  {
     "id": "2940073820",
     "title": "ARE YOU SYNCED UP?? LMK 🐛 GIFT 5 SUBS TO CHANGE MY AVATAR 🐛 YIPPEE 🐛 !socials !discord !sync",
     "date": "2026-11-25T04:25:45.000Z",
