@@ -145,7 +145,7 @@ svg {
   flex: none;
 }
 
-/* Gallery title and mirrored leaf decorations */
+/* Gallery title */
 h1 {
   display: flex;
   align-items: center;
@@ -157,18 +157,6 @@ h1 {
 }
 h1 span {
   color: var(--green);
-}
-h1:before,
-h1:after {
-  content: '';
-  width: 1.55em;
-  height: 1em;
-  background: url(sprig.svg) no-repeat center;
-  background-size: contain;
-  margin: 0 0.12em;
-}
-h1:after {
-  transform: scaleX(-1);
 }
 
 /* Search, automatic cycling and grid size */
@@ -553,10 +541,6 @@ dialog::backdrop {
     font-size: clamp(28px, 8.5vw, 43px);
     margin: 26px 0;
     letter-spacing: -0.7px;
-  }
-  h1:before,
-  h1:after {
-    width: 1.22em;
   }
   .toolbar {
     flex-wrap: wrap;
