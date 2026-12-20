@@ -1,0 +1,60 @@
+name: Refresh Twitch VODs
+
+on:
+  schedule:
+    # Every six hours, away from the top of the hour (UTC).
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-twitch-vods
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  refresh:
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Read public Twitch videos with the runner's Chrome
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+          node tools/refresh-vods.cjs
+          node --check vod-data.js
+
+      - name: Update only the catalog when it changes
+        id: catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- vod-data.js; then
+            echo 'Twitch catalog is up to date.'
+            exit 0
+          fi
+
+          # The blob SHA prevents overwriting a concurrent edit to this file.
+          jq -n --rawfile data vod-data.js --arg sha "$(git rev-parse HEAD:vod-data.js)" \
+            --arg branch "$GITHUB_REF_NAME" \
+            '{message:"Refresh Twitch VOD catalog", content:($data | @base64), sha:$sha, branch:$branch}' |
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/vod-data.js" --input - --silent
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN commits do not trigger branch-based Pages builds.
+      # A manual run can also retry a failed build without another commit.
+      - name: Rebuild GitHub Pages
+        if: steps.catalog.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

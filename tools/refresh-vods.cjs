@@ -1,14 +1,14 @@
 /**
  * Refresh the static Twitch catalog before publishing the site.
- * Requires Node.js, Microsoft Edge and playwright-core (development only).
- *   npm install --no-save --package-lock=false playwright-core
+ * Requires Node.js, Edge on Windows or Chrome on Linux, and playwright-core (development only).
+ *   npm install --no-save --package-lock=false playwright-core@1.66.1
  *   node tools/refresh-vods.cjs
  *
  * Read only public listing metadata. If Twitch changes its page structure,
  * fail before replacing the last good catalog. No account or token is needed.
  */
 const { chromium } = require('playwright-core');
-const { writeFile } = require('node:fs/promises');
+const { readFile, writeFile } = require('node:fs/promises');
 const { resolve } = require('node:path');
 
 const listing = 'https://www.twitch.tv/cutiebelle/videos?filter=all&sort=time';
@@ -41,13 +41,20 @@ async function readCard(card) {
   return video;
 }
 
-async function refresh() {
-  const browser = await chromium.launch({ channel: 'msedge' });
+async function readListing(browser) {
+  const page = await browser.newPage({ locale: 'en-US' });
   try {
-    const page = await browser.newPage({ locale: 'en-US' });
-    await page.goto(listing, { waitUntil: 'domcontentloaded' });
+    const response = await page.goto(listing, { waitUntil: 'domcontentloaded' });
+    if (!response?.ok() || new URL(page.url()).pathname !== '/cutiebelle/videos') {
+      throw new Error('Twitch did not return the channel video listing.');
+    }
+
+    // A missing grid is not proof that the final recording expired.
+    await page.getByText('All Videos', { exact: true }).first().waitFor();
     const cards = page.locator('[data-a-target^="video-tower-card-"] article');
-    await cards.first().waitFor({ state: 'attached' });
+    const empty = page.getByText('No videos found.', { exact: true });
+    await cards.first().or(empty).first().waitFor();
+    if ((await empty.isVisible()) && !(await cards.count())) return [];
 
     // Scrolling loads more rows. Stop once the last card no longer triggers a new page.
     const videos = new Map();
@@ -60,23 +67,60 @@ async function refresh() {
       }
       await cards.last().scrollIntoViewIfNeeded();
       try {
-        await cards.nth(index).waitFor({ state: 'attached', timeout: 6000 });
+        await cards.nth(index).waitFor({ state: 'attached', timeout: 10000 });
       } catch (error) {
         if (error.name !== 'TimeoutError') throw error;
         break;
       }
     }
-    if (!videos.size) throw new Error('No videos found. Keeping the previous catalog.');
-    const json = JSON.stringify([...videos.values()], null, 2);
+    if (!videos.size) throw new Error('Twitch returned an incomplete listing.');
+    return [...videos.values()];
+  } finally {
+    await page.close();
+  }
+}
+
+// Twitch can stop loading midway through a long listing. Confirm removals,
+// including a completely empty channel, in an independent browser context.
+async function verifiedListing(previous, read) {
+  const videos = await read();
+  const ids = new Set(videos.map((video) => video.id));
+  const removed = previous.filter((video) => !ids.has(video.id));
+  if (removed.length) {
+    const confirmation = await read();
+    if (confirmation.length !== ids.size || confirmation.some((video) => !ids.has(video.id))) {
+      throw new Error('Twitch listings disagree. Keeping the previous catalog.');
+    }
+  }
+
+  const added = videos.length - previous.length + removed.length;
+  console.log(
+    `Twitch VODs: ${videos.length} available, ${added} added, ${removed.length} removed.`,
+  );
+  return videos;
+}
+
+async function refresh() {
+  // Parse the generated JSON without executing repository or Twitch content.
+  const source = await readFile(output, 'utf8');
+  const previous = JSON.parse(source.slice(source.indexOf('['), source.lastIndexOf(']') + 1));
+  const channel = process.platform === 'win32' ? 'msedge' : 'chrome';
+  const browser = await chromium.launch({ channel });
+  try {
+    const videos = await verifiedListing(previous, () => readListing(browser));
+    const json = JSON.stringify(videos, null, 2);
     const header = "// Metadata from CutieBelle's public All Videos listing, newest first.";
     await writeFile(output, header + '\nconst twitchVideos = ' + json + ';\n');
-    console.log('Updated', videos.size, 'videos in', output);
   } finally {
     await browser.close();
   }
 }
 
-refresh().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  refresh().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { verifiedListing };
