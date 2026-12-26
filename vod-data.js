@@ -104,12 +104,5 @@ const twitchVideos = [
     "date": "2026-10-27T07:08:34.000Z",
     "duration": "2:56:27",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/7243a5ddff169e3acd86_cutiebelle__322027046746_1793084914//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2911150120",
-    "title": "i am livestreaming",
-    "date": "2026-10-26T07:28:09.000Z",
-    "duration": "2:34:25",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/5562d84605669fc1f536_cutiebelle__321970864345_1792999689//thumb/thumb0-320x180.jpg"
   }
 ];
