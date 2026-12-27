@@ -97,12 +97,5 @@ const twitchVideos = [
     "date": "2026-10-28T08:26:55.000Z",
     "duration": "2:00:34",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/5b77151acd90df30462a_cutiebelle__322158453083_1793176015//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2912003581",
-    "title": "GAMING 🐛 DILLYDALLYING 🐛 LOLLYGAGGING 🐛 !socials !discord",
-    "date": "2026-10-27T07:08:34.000Z",
-    "duration": "2:56:27",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/7243a5ddff169e3acd86_cutiebelle__322027046746_1793084914//thumb/thumb0-320x180.jpg"
   }
 ];
