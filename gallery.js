@@ -4,7 +4,7 @@ const CYCLE_INTERVAL_MS = 5000;
 // Supply matching WebP files in thumbs/ and full/. The first variant uses the
 // base filename (9k.webp). Later variants add a suffix (9k_blue.webp).
 // In profiles/, use the same filename for a 720x540 WebP sprite with the
-// two background views side by side, each 360x540. Keep the side view facing inward.
+// back view on the left and the side view on the right, each 360x540.
 // Omit variants for single images. Add any new color keys to swatchColors.
 const avatars = [
   {
@@ -26,7 +26,6 @@ const avatars = [
   {
     name: 'Christmas Bikini',
     file: 'christmas_bikini',
-    sideOnLeft: true,
     description: 'Santa hat, fur-trimmed bikini and red stockings',
     variants: ['red', 'alt'],
   },
@@ -54,6 +53,17 @@ const avatars = [
     variants: ['white', 'dark'],
   },
   {
+    name: 'K9',
+    file: 'k9',
+    description: 'Tactical harness, black shorts, fishnets and boots',
+    variants: ['black', 'alt', 'nojacket'],
+    swatches: {
+      black: { label: 'Black jacket with ponytail', color: '#23212b' },
+      alt: { label: 'Olive jacket with short hair', color: '#798058' },
+      nojacket: { label: 'No jacket', color: '#858991' },
+    },
+  },
+  {
     name: 'KDA',
     file: 'kda',
     description: 'Jacket with a red tie and dark trousers',
@@ -66,7 +76,6 @@ const avatars = [
   {
     name: 'Knitmas',
     file: 'knitmas',
-    sideOnLeft: true,
     description: 'Reindeer antlers, knit sweater and white stockings',
   },
   {
@@ -234,13 +243,22 @@ function fileName(item) {
   return item.file + suffix + '.webp';
 }
 
+// Outfits can override the default color and label for a filename suffix.
+function getSwatch(item, key) {
+  return item.swatches?.[key] ?? {
+    label: key === 'alt' ? 'alternate' : key,
+    color: swatchColors[key],
+  };
+}
+
 function renderSwatches(item, container) {
   container.replaceChildren();
-  item.variants.forEach((color, index) => {
+  item.variants.forEach((key, index) => {
+    const { label, color } = getSwatch(item, key);
     const button = document.createElement('button');
-    button.title = item.name + ' — ' + (color === 'alt' ? 'alternate' : color);
+    button.title = item.name + ' — ' + label;
     button.setAttribute('aria-label', button.title);
-    button.style.setProperty('--color', swatchColors[color]);
+    button.style.setProperty('--color', color);
     button.onclick = () => selectVariant(item, index);
     container.append(button);
   });
@@ -268,7 +286,7 @@ function updateCard(item) {
   for (const profile of item.card.querySelectorAll('.profile')) {
     profile.src = 'profiles/' + filename;
   }
-  image.alt = item.description + (variant ? ', ' + variant + ' variant' : '');
+  image.alt = item.description + (variant ? ' — ' + getSwatch(item, variant).label : '');
   updateSwatches(item, item.card.querySelector('.swatches'));
 }
 
@@ -353,6 +371,8 @@ function setupPreview() {
 
 // Avatar rotation. The order in the DOM is always front, side, back.
 // The outer elements carry the motion so the inner sprite crops never change.
+const posePositions = ['center', 'right', 'left'];
+
 function setupPoses(item, button) {
   const front = button.querySelector('img');
   const frontPose = document.createElement('span');
@@ -360,12 +380,8 @@ function setupPoses(item, button) {
   frontPose.append(front);
   button.prepend(frontPose);
 
-  // Two source sheets face the opposite way. Reverse the orbit for those cards.
-  const reversed = item.sideOnLeft;
-  const side = reversed ? 'left' : 'right';
-  const back = reversed ? 'right' : 'left';
   if (item.wide) button.classList.add('wide');
-  for (const edge of [side, back]) {
+  for (const edge of posePositions.slice(1)) {
     const pose = document.createElement('span');
     pose.className = 'pose';
     pose.innerHTML = `<img class="profile profile-${edge}" alt="">`;
@@ -373,10 +389,9 @@ function setupPoses(item, button) {
   }
 
   item.poses = button.querySelectorAll('.pose');
-  item.positions = ['center', side, back];
   item.viewIndex = 0;
   item.poses.forEach((pose, index) => {
-    pose.dataset.position = item.positions[index];
+    pose.dataset.position = posePositions[index];
   });
 }
 
@@ -386,7 +401,7 @@ function rotateView(item) {
   item.viewIndex = (item.viewIndex + 1) % 3;
   item.poses.forEach((pose, index) => {
     const from = pose.dataset.position;
-    const to = item.positions[(index - item.viewIndex + 3) % 3];
+    const to = posePositions[(index - item.viewIndex + 3) % 3];
     const start = getComputedStyle(pose);
     const firstFrame = { transform: start.transform, opacity: start.opacity };
     pose.dataset.position = to;
