@@ -1,6 +1,13 @@
 // Metadata from CutieBelle's public All Videos listing, newest first.
 const twitchVideos = [
   {
+    "id": "2970102735",
+    "title": "YAY I'M BACK 🐛 HUGE NEWS 🐛 10 SUBS = NEW OUTFIT 🐛 !socials !discord !gallery",
+    "date": "2026-12-27T09:24:01.000Z",
+    "duration": "4:43:12",
+    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/b0019db61bfddf2b7818_cutiebelle_318971452632_1798363441//thumb/thumb0-320x180.jpg"
+  },
+  {
     "id": "2950788908",
     "title": "CURSED PIZZA 🐛 IM SO SCARED 🐛 PACK RIPPING 🐛 !socials !discord !gallery",
     "date": "2026-12-06T05:57:29.000Z",
@@ -90,12 +97,5 @@ const twitchVideos = [
     "date": "2026-10-29T07:00:40.000Z",
     "duration": "3:06:12",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/70b3b44be3c9a6e20dba_cutiebelle__322171574235_1793257240//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2912906242",
-    "title": "oh god what have i done 🐛 new halloween costume.... 🐛 ULTRA CURSED 🐛 !socials !discord",
-    "date": "2026-10-28T08:26:55.000Z",
-    "duration": "2:00:34",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/5b77151acd90df30462a_cutiebelle__322158453083_1793176015//thumb/thumb0-320x180.jpg"
   }
 ];
