@@ -90,12 +90,5 @@ const twitchVideos = [
     "date": "2026-10-31T08:45:14.000Z",
     "duration": "2:38:03",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/4b07ee82c6c395e5067b_cutiebelle_322202243035_1793436314//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2913759988",
-    "title": "DO NOT REDEEM 🐛 YAPPING 🐛 SPOOKY 🐛 !socials !discord",
-    "date": "2026-10-29T07:00:40.000Z",
-    "duration": "3:06:12",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/70b3b44be3c9a6e20dba_cutiebelle__322171574235_1793257240//thumb/thumb0-320x180.jpg"
   }
 ];
