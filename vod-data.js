@@ -1,6 +1,20 @@
 // Metadata from CutieBelle's public All Videos listing, newest first.
 const twitchVideos = [
   {
+    "id": "2971971863",
+    "title": "POV IM A BASSETT HOUND 🐛 AWOOOOOOOOOO 🐛 GREMLINMAXXING 🐛 !socials !discord !gallery",
+    "date": "2026-12-29T07:28:47.000Z",
+    "duration": "2:12:43",
+    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/b5cc1ef0cb3bbb37468e_cutiebelle_318986390872_1798529327//thumb/thumb0-320x180.jpg"
+  },
+  {
+    "id": "2970999707",
+    "title": "I PAW AT YOU 🐛 COME HERE 🐛 GREMLINMAXXING 🐛 !socials !discord !gallery",
+    "date": "2026-12-28T07:01:40.000Z",
+    "duration": "2:03:36",
+    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/21ef3bcf24af47d09a0d_cutiebelle_320422689623_1798441300//thumb/thumb0-320x180.jpg"
+  },
+  {
     "id": "2970102735",
     "title": "YAY I'M BACK 🐛 HUGE NEWS 🐛 10 SUBS = NEW OUTFIT 🐛 !socials !discord !gallery",
     "date": "2026-12-27T09:24:01.000Z",
