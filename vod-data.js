@@ -1,6 +1,13 @@
 // Metadata from CutieBelle's public All Videos listing, newest first.
 const twitchVideos = [
   {
+    "id": "2972938047",
+    "title": "NEW OUTFIT 🐛 ARE YOU HERE 🐛 LMK 🐛 !socials !discord !gallery",
+    "date": "2026-12-30T07:39:08.000Z",
+    "duration": "2:19:04",
+    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d2nvs31859zcd8/5d228e3725e96d51e63a_cutiebelle_320447051479_1798616348//thumb/thumb0-320x180.jpg"
+  },
+  {
     "id": "2971971863",
     "title": "POV IM A BASSETT HOUND 🐛 AWOOOOOOOOOO 🐛 GREMLINMAXXING 🐛 !socials !discord !gallery",
     "date": "2026-12-29T07:28:47.000Z",
@@ -97,12 +104,5 @@ const twitchVideos = [
     "date": "2026-11-01T03:43:47.000Z",
     "duration": "5:36:44",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/35090873632b9bcc4a15_cutiebelle_322214945755_1793504627//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2915601678",
-    "title": "LETS GET CRUNK 🐛 HALLOWEEKEND 🐛 SPOOKY 🐛 !socials !discord",
-    "date": "2026-10-31T08:45:14.000Z",
-    "duration": "2:38:03",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/4b07ee82c6c395e5067b_cutiebelle_322202243035_1793436314//thumb/thumb0-320x180.jpg"
   }
 ];
