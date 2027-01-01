@@ -97,12 +97,5 @@ const twitchVideos = [
     "date": "2026-11-02T09:35:05.000Z",
     "duration": "1:35:25",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/5812d7c8b324a411ef03_cutiebelle_322234458459_1793612105//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2916396972",
-    "title": "HALLOWEEN REPO 🐛 YAYAYAYAYYAY 🐛 SPOOKY 🐛 !socials !discord",
-    "date": "2026-11-01T03:43:47.000Z",
-    "duration": "5:36:44",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/35090873632b9bcc4a15_cutiebelle_322214945755_1793504627//thumb/thumb0-320x180.jpg"
   }
 ];
