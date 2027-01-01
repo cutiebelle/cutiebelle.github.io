@@ -106,6 +106,12 @@ const avatars = [
     description: 'Brown seal standing on flippers',
   },
   {
+    name: 'Teacher',
+    file: 'teacher',
+    description: 'Glasses, a loose tie, a plaid skirt and tall boots',
+    variants: ['white', 'blue', 'green', 'grey'],
+  },
+  {
     name: 'Wulf',
     file: 'wulf',
     description: 'Dark wolf ears and a fluffy tail',
@@ -174,6 +180,8 @@ const artworks = [
 const swatchColors = {
   black: '#23212b',
   blue: '#4269be',
+  green: '#4e984a',
+  grey: '#95979c',
   purple: '#9660ab',
   red: '#cc3743',
   wine: '#831b44',
