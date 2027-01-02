@@ -90,12 +90,5 @@ const twitchVideos = [
     "date": "2026-11-03T08:55:32.000Z",
     "duration": "3:01:22",
     "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/d0b121f2a13c0fcd520f_cutiebelle_322073364057_1793696132//thumb/thumb0-320x180.jpg"
-  },
-  {
-    "id": "2917441880",
-    "title": "NEW MONTH NEW AVI UPDATE 🐛 YAYAYAYAYYAY 🐛 THANKSGIVING SOON YUMMM 🐛 !socials !discord",
-    "date": "2026-11-02T09:35:05.000Z",
-    "duration": "1:35:25",
-    "thumbnail": "https://static-cdn.jtvnw.net/cf_vods/d1m7jfoe9zdc1j/5812d7c8b324a411ef03_cutiebelle_322234458459_1793612105//thumb/thumb0-320x180.jpg"
   }
 ];
